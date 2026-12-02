@@ -1,16 +1,16 @@
 {
-    "selected_wallet": "bf0dbab7-57dc-498c-9d14-d6193fad0357",
+    "selected_wallet": "89f05404-8200-4b64-a82d-129a27899d0a",
     "wallets": {
         "89f05404-8200-4b64-a82d-129a27899d0a": {
             "name": "Duit Gue",
             "records": [
                 {
-                    "id": "6c794b90-a154-4c0c-8912-179de1b5aec2",
-                    "name": "Setoran Awal Wallet",
-                    "type": "income",
-                    "category": "income",
-                    "amount": 500000.0,
-                    "datetime": "2026-10-07T07:02:45Z"
+                    "id": "79792965-dd59-4ac3-af61-0833d8ea2197",
+                    "name": "bayar parkir",
+                    "type": "outcome",
+                    "category": "etc",
+                    "amount": 2000.0,
+                    "datetime": "2026-10-07T07:04:42Z"
                 },
                 {
                     "id": "58a8107b-2478-4b39-a541-a774aa2d9884",
@@ -29,14 +29,6 @@
                     "datetime": "2026-10-07T07:04:22Z"
                 },
                 {
-                    "id": "79792965-dd59-4ac3-af61-0833d8ea2197",
-                    "name": "bayar parkir",
-                    "type": "outcome",
-                    "category": "etc",
-                    "amount": 2000.0,
-                    "datetime": "2026-10-07T07:04:42Z"
-                },
-                {
                     "id": "4075cfb0-21e9-482c-8749-c91b917efdc7",
                     "name": "mie gacoan",
                     "type": "outcome",
@@ -51,6 +43,22 @@
                     "category": "transportation",
                     "amount": 75000.0,
                     "datetime": "2026-10-09T07:59:05Z"
+                },
+                {
+                    "id": "6c794b90-a154-4c0c-8912-179de1b5aec2",
+                    "name": "Setoran Awal Wallet",
+                    "type": "income",
+                    "category": "income",
+                    "amount": 500000.0,
+                    "datetime": "2026-10-07T07:02:45Z"
+                },
+                {
+                    "id": "3f2cf1b7-d197-4adf-ae15-d16b6de75927",
+                    "name": "beli 2 bungkus",
+                    "type": "outcome",
+                    "category": "food",
+                    "amount": 40000.0,
+                    "datetime": "2026-12-02T01:07:26Z"
                 }
             ]
         },
@@ -104,6 +112,32 @@
                     "category": "tool",
                     "amount": 220000.0,
                     "datetime": "2026-10-09T08:03:26Z"
+                }
+            ]
+        },
+        "82048957-1bf8-4d85-9def-e15f5cb1bd84": {
+            "name": "asep",
+            "records": [
+                {
+                    "id": "c43c2cb7-f73e-4ba2-aaea-bae7f75e5ebe",
+                    "name": "Setoran Awal Wallet",
+                    "type": "income",
+                    "category": "income",
+                    "amount": 100000.0,
+                    "datetime": "2026-12-01T14:36:28Z"
+                }
+            ]
+        },
+        "94a5aaf9-c20d-4976-9d42-6622da3e5ddb": {
+            "name": "testing",
+            "records": [
+                {
+                    "id": "5c51143e-6e67-4f05-8b3e-b561cd55f4a3",
+                    "name": "Setoran Awal Wallet",
+                    "type": "income",
+                    "category": "income",
+                    "amount": 600000.0,
+                    "datetime": "2026-12-02T01:08:32Z"
                 }
             ]
         }
