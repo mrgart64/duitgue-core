@@ -32,6 +32,11 @@ CATEGORY_MAP = {
 VALID_EXPENSE_CODES = {code for code, _ in EXPENSE_CATEGORY_OPTIONS}
 
 
+def clear():
+    """Membersihkan layar terminal/konsol sesuai sistem operasi."""
+    os.system("cls" if os.name == "nt" else "clear")
+
+
 def translate_category(cat_key):
     if not isinstance(cat_key, str) or not cat_key.strip():
         return "Lain-lain"
@@ -185,6 +190,7 @@ def pilih_kategori_pengeluaran(default_code="etc"):
 def buat_wallet_baru(nama_wallet=None):
     """Fungsi pembantu untuk membuat wallet baru dilengkapi saldo awal."""
     if not nama_wallet:
+        clear()
         print("\n--- Buat Pembukuan (Wallet) Baru ---")
         nama_wallet = input("Masukkan nama wallet baru (misal: Dompet Utama, Tabungan): ").strip()
 
@@ -233,6 +239,7 @@ def buat_wallet_baru(nama_wallet=None):
 def cek_dan_buat_wallet_awal():
     """Memastikan minimal ada 1 wallet saat aplikasi berjalan."""
     if not data["wallets"]:
+        clear()
         print("===========================================")
         print(" Selamat Datang di Aplikasi Duit.Gue!")
         print("===========================================")
@@ -248,6 +255,7 @@ def tambah_wallet():
 
 
 def hapus_wallet():
+    clear()
     if not data["wallets"]:
         print("\n❌ Tidak ada wallet untuk dihapus.")
         return
@@ -287,6 +295,7 @@ def hapus_wallet():
 
 
 def ganti_wallet_aktif():
+    clear()
     if not data["wallets"]:
         return
 
@@ -312,6 +321,7 @@ def ganti_wallet_aktif():
 
 
 def ekspor_wallet():
+    clear()
     active_wallet = get_active_wallet()
     if not active_wallet:
         print("\n❌ Wallet aktif tidak ditemukan!")
@@ -335,6 +345,7 @@ def ekspor_wallet():
 
 
 def impor_wallet():
+    clear()
     print("\n--- Impor Wallet ---")
     filename = input("Masukkan nama file JSON wallet yang ingin diimpor: ").strip()
 
@@ -396,6 +407,7 @@ def impor_wallet():
 
 
 def tambah_transaksi(record_type):
+    clear()
     active_wallet = get_active_wallet()
     if not active_wallet:
         print("\n❌ Wallet aktif tidak ditemukan!")
@@ -446,6 +458,7 @@ def cetak_daftar_transaksi(records):
 
 
 def ubah_transaksi():
+    clear()
     active_wallet = get_active_wallet()
     if not active_wallet:
         print("\n❌ Wallet aktif tidak ditemukan!")
@@ -498,6 +511,7 @@ def ubah_transaksi():
 
 
 def hapus_transaksi():
+    clear()
     active_wallet = get_active_wallet()
     if not active_wallet:
         print("\n❌ Wallet aktif tidak ditemukan!")
@@ -528,6 +542,7 @@ def hapus_transaksi():
 
 
 def cari_transaksi():
+    clear()
     active_wallet = get_active_wallet()
     if not active_wallet:
         print("\n❌ Wallet aktif tidak ditemukan!")
@@ -582,6 +597,7 @@ def cari_transaksi():
 
 
 def urutkan_transaksi():
+    clear()
     active_wallet = get_active_wallet()
     if not active_wallet:
         print("\n❌ Wallet aktif tidak ditemukan!")
@@ -626,6 +642,7 @@ def urutkan_transaksi():
 
 
 def menu_laporan():
+    clear()
     active_wallet = get_active_wallet()
     if not active_wallet:
         print("\n❌ Wallet aktif tidak ditemukan!")
@@ -677,6 +694,7 @@ def menu_laporan():
 
 
 def ganti_nama_wallet():
+    clear()
     active_wallet = get_active_wallet()
     if not active_wallet:
         print("\n❌ Wallet aktif tidak ditemukan!")
@@ -695,6 +713,7 @@ def ganti_nama_wallet():
 
 
 def tampilkanMenu():
+    clear()
     print("===========================================")
     print(" Duit.Gue - Manajemen dan Analisis Keuangan")
     print("===========================================\n")
@@ -760,8 +779,10 @@ def main_loop():
         elif pilihan == "11":
             menu_laporan()
         elif pilihan == "12":
+            clear()
             save_data(silent=False)
         elif pilihan == "13":
+            clear()
             load_data()
             cek_dan_buat_wallet_awal()
         elif pilihan == "14":
@@ -769,6 +790,7 @@ def main_loop():
         elif pilihan == "15":
             impor_wallet()
         elif pilihan == "0":
+            clear()
             save_data(silent=False)
             print("\nTerima kasih telah menggunakan Duit.Gue!")
             break
