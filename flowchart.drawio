@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-02T06:04:00.000Z" agent="Python" version="24.0.0" type="device">
+  <diagram id="flowchart-duitgue" name="Alur Utama Duit.Gue">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Start -->
+        <mxCell id="start" value="Mulai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="220" y="30" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- load_data -->
+        <mxCell id="load_data" value="load_data(silent=True)&#xa;Muat data.json" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="190" y="110" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- cek_wallet -->
+        <mxCell id="cek_wallet" value="cek_dan_buat_wallet_awal()&#xa;Pastikan minimal ada 1 wallet" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="190" y="195" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- tampilkanMenu -->
+        <mxCell id="menu" value="tampilkanMenu()&#xa;Tampilkan daftar menu &amp; transaksi wallet aktif" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="155" y="285" width="270" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- input_menu -->
+        <mxCell id="input_menu" value="Input pilihan menu&#xa;(0-15)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="165" y="375" width="250" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Decision -->
+        <mxCell id="decision" value="Evaluasi&#xa;Pilihan Menu" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="215" y="470" width="150" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Branch 1: Kelola Wallet [1-4] -->
+        <mxCell id="branch_wallet" value="[1-4] Kelola Wallet&#xa;• 1: tambah_wallet()&#xa;• 2: hapus_wallet()&#xa;• 3: ganti_wallet_aktif()&#xa;• 4: ganti_nama_wallet()" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="260" width="250" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Branch 2: CRUD Transaksi [5-8] -->
+        <mxCell id="branch_crud" value="[5-8] Kelola Transaksi&#xa;• 5: tambah_transaksi(&quot;income&quot;)&#xa;• 6: tambah_transaksi(&quot;outcome&quot;)&#xa;• 7: ubah_transaksi()&#xa;• 8: hapus_transaksi()" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="375" width="250" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Branch 3: Cari & Urutkan [9-10] -->
+        <mxCell id="branch_search_sort" value="[9-10] Pencarian &amp; Pengurutan&#xa;• 9: cari_transaksi() (nama/kat/tgl)&#xa;• 10: urutkan_transaksi() (nominal/tgl/nama)" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="490" width="250" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Branch 4: Laporan [11] -->
+        <mxCell id="branch_report" value="[11] Laporan &amp; Analisis&#xa;• 11: menu_laporan() (saldo, set kategori unik,&#xa;  persentase pengeluaran terbesar)" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="585" width="250" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Branch 5: File JSON [12-15] -->
+        <mxCell id="branch_file" value="[12-15] Manajemen File JSON&#xa;• 12: save_data()    • 13: load_data()&#xa;• 14: ekspor_wallet() • 15: impor_wallet()" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="680" width="250" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Branch 6: Invalid -->
+        <mxCell id="branch_invalid" value="[Lainnya] Pilihan Tidak Valid&#xa;Tampilkan pesan peringatan" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="775" width="250" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Pause / Continue -->
+        <mxCell id="pause" value="Tekan Enter untuk melanjutkan..." style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="860" y="500" width="230" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Save & Exit -->
+        <mxCell id="save_exit" value="save_data(silent=False)&#xa;Simpan &amp; tampilkan pesan keluar" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="190" y="630" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- End -->
+        <mxCell id="end" value="Selesai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="220" y="720" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Main Vertical Edges -->
+        <mxCell id="e1" edge="1" parent="1" source="start" target="load_data" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="load_data" target="cek_wallet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="cek_wallet" target="menu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="menu" target="input_menu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="input_menu" target="decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_quit" value="0 (Keluar)" edge="1" parent="1" source="decision" target="save_exit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontStyle=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_end" edge="1" parent="1" source="save_exit" target="end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Decision to Branches -->
+        <mxCell id="eb1" edge="1" parent="1" source="decision" target="branch_wallet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="520" />
+              <mxPoint x="440" y="308" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb2" edge="1" parent="1" source="decision" target="branch_crud" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="520" />
+              <mxPoint x="440" y="423" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb3" edge="1" parent="1" source="decision" target="branch_search_sort" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb4" edge="1" parent="1" source="decision" target="branch_report" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="520" />
+              <mxPoint x="440" y="623" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb5" edge="1" parent="1" source="decision" target="branch_file" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="520" />
+              <mxPoint x="440" y="718" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb6" edge="1" parent="1" source="decision" target="branch_invalid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="520" />
+              <mxPoint x="440" y="803" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Branches to Pause -->
+        <mxCell id="ep1" edge="1" parent="1" source="branch_wallet" target="pause" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="815" y="308" />
+              <mxPoint x="815" y="528" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ep2" edge="1" parent="1" source="branch_crud" target="pause" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="815" y="423" />
+              <mxPoint x="815" y="528" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ep3" edge="1" parent="1" source="branch_search_sort" target="pause" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep4" edge="1" parent="1" source="branch_report" target="pause" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="815" y="623" />
+              <mxPoint x="815" y="528" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ep5" edge="1" parent="1" source="branch_file" target="pause" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="815" y="718" />
+              <mxPoint x="815" y="528" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ep6" edge="1" parent="1" source="branch_invalid" target="pause" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="815" y="803" />
+              <mxPoint x="815" y="528" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Loop back to Menu -->
+        <mxCell id="loop_back" value="Ulangi Loop" edge="1" parent="1" source="pause" target="menu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;entryX=1;entryY=0.5;dashed=1;fontStyle=2;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="975" y="210" />
+              <mxPoint x="460" y="210" />
+              <mxPoint x="460" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

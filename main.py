@@ -98,6 +98,17 @@ def is_valid_record(rec):
     return True
 
 
+def konfirmasi_ya(pesan):
+    """Meminta konfirmasi menggunakan angka: [1] Ya, [0] Tidak."""
+    while True:
+        pilih = input(f"{pesan} ([1] Ya / [0] Tidak): ").strip()
+        if pilih == "1":
+            return True
+        if pilih == "0":
+            return False
+        print("❌ Pilihan tidak valid. Masukkan 1 untuk Ya atau 0 untuk Tidak.")
+
+
 def save_data(filename=DATA_FILE, silent=True):
     """Menyimpan seluruh state data ke file JSON."""
     try:
@@ -254,8 +265,7 @@ def hapus_wallet():
             return
         if 1 <= pilihan <= len(wallet_list):
             target_id, target_data = wallet_list[pilihan - 1]
-            konfirmasi = input(f"⚠️ Yakin ingin menghapus wallet '{target_data['name']}'? (y/n): ").strip().lower()
-            if konfirmasi == "y":
+            if konfirmasi_ya(f"⚠️ Yakin ingin menghapus wallet '{target_data['name']}'?"):
                 del data["wallets"][target_id]
 
                 if data["selected_wallet"] == target_id:
@@ -287,7 +297,9 @@ def ganti_wallet_aktif():
         print(f"[{idx}] {w_data['name']} {status}")
 
     try:
-        pilihan = int(input("\nPilih nomor wallet: "))
+        pilihan = int(input("\nPilih nomor wallet (0 untuk batal): "))
+        if pilihan == 0:
+            return
         if 1 <= pilihan <= len(wallet_list):
             selected_id, selected_data = wallet_list[pilihan - 1]
             data["selected_wallet"] = selected_id
@@ -373,8 +385,7 @@ def impor_wallet():
         if skipped_count > 0:
             print(f"⚠️ {skipped_count} record tidak valid dilewati agar tidak merusak tampilan.")
 
-        pilih = input("Jadikan wallet ini sebagai wallet aktif? (y/n): ").strip().lower()
-        if pilih == "y":
+        if konfirmasi_ya("Jadikan wallet ini sebagai wallet aktif?"):
             data["selected_wallet"] = new_wallet_id
             print(f"✅ Wallet aktif diubah ke '{wallet_data['name'].strip()}'.")
 
@@ -479,8 +490,7 @@ def ubah_transaksi():
             print(f"❌ {e} Perubahan nominal dibatalkan.")
 
     if target["type"] == "outcome":
-        ubah_kat = input("Ubah kategori pengeluaran? (y/n): ").strip().lower()
-        if ubah_kat == "y":
+        if konfirmasi_ya("Ubah kategori pengeluaran?"):
             target["category"] = pilih_kategori_pengeluaran(default_code=target["category"])
 
     save_data()
@@ -507,8 +517,7 @@ def hapus_transaksi():
             return
         if 1 <= pilihan <= len(records):
             target_record = records[pilihan - 1]
-            konfirmasi = input(f"⚠️ Yakin ingin menghapus transaksi '{target_record['name']}' ({format_rupiah(target_record['amount'])})? (y/n): ").strip().lower()
-            if konfirmasi == "y":
+            if konfirmasi_ya(f"⚠️ Yakin ingin menghapus transaksi '{target_record['name']}' ({format_rupiah(target_record['amount'])})?"):
                 deleted_item = records.pop(pilihan - 1)
                 save_data()
                 print(f"✅ Transaksi '{deleted_item['name']}' berhasil dihapus!")
@@ -533,7 +542,11 @@ def cari_transaksi():
     print("[1] Berdasarkan Nama")
     print("[2] Berdasarkan Kategori (kode atau label)")
     print("[3] Berdasarkan Tanggal (YYYY-MM-DD atau awalan YYYY-MM)")
-    mode = input("Pilih mode pencarian (1-3): ").strip()
+    print("[0] Batal")
+    mode = input("Pilih mode pencarian (0-3): ").strip()
+
+    if mode == "0":
+        return
 
     hasil = []
     if mode == "1":
@@ -586,7 +599,11 @@ def urutkan_transaksi():
     print("[4] Tanggal (Terlama ke Terbaru)")
     print("[5] Nama (A - Z)")
     print("[6] Nama (Z - A)")
-    pilihan = input("Pilih urutan (1-6): ").strip()
+    print("[0] Batal")
+    pilihan = input("Pilih urutan (0-6): ").strip()
+
+    if pilihan == "0":
+        return
 
     sort_map = {
         "1": (lambda r: r["amount"], True),
@@ -682,22 +699,22 @@ def tampilkanMenu():
     print(" Duit.Gue - Manajemen dan Analisis Keuangan")
     print("===========================================\n")
     print("Pilih menu tindakan di bawah ini:")
-    print("[a] Tambah pembukuan (wallet)")
-    print("[b] Hapus pembukuan (wallet)")
-    print("[s] Pilih / Switch wallet aktif")
-    print("[c] Ganti nama wallet aktif")
-    print("[d] Tambah Pemasukan (+)")
-    print("[e] Tambah Pengeluaran (-)")
-    print("[u] Ubah Transaksi")
-    print("[r] Hapus Transaksi (Record)")
-    print("[k] Cari Transaksi")
-    print("[o] Urutkan Transaksi")
-    print("[l] Laporan & Analisis Keuangan")
-    print("[f] Simpan Manual (Save data.json)")
-    print("[g] Muat Ulang Data (Load data.json)")
-    print("[h] Ekspor Wallet Aktif ke File JSON")
-    print("[i] Impor Wallet dari File JSON")
-    print("[q] Keluar Aplikasi\n")
+    print("[1]  Tambah pembukuan (wallet)")
+    print("[2]  Hapus pembukuan (wallet)")
+    print("[3]  Pilih / Switch wallet aktif")
+    print("[4]  Ganti nama wallet aktif")
+    print("[5]  Tambah Pemasukan (+)")
+    print("[6]  Tambah Pengeluaran (-)")
+    print("[7]  Ubah Transaksi")
+    print("[8]  Hapus Transaksi (Record)")
+    print("[9]  Cari Transaksi")
+    print("[10] Urutkan Transaksi")
+    print("[11] Laporan & Analisis Keuangan")
+    print("[12] Simpan Manual (Save data.json)")
+    print("[13] Muat Ulang Data (Load data.json)")
+    print("[14] Ekspor Wallet Aktif ke File JSON")
+    print("[15] Impor Wallet dari File JSON")
+    print("[0]  Keluar Aplikasi\n")
 
     active_wallet = get_active_wallet()
     if not active_wallet:
@@ -718,40 +735,40 @@ def main_loop():
 
     while True:
         tampilkanMenu()
-        pilihan = input("\nPilih menu [a/b/s/c/d/e/u/r/k/o/l/f/g/h/i/q]: ").strip().lower()
+        pilihan = input("\nPilih menu (0-15): ").strip()
 
-        if pilihan == "a":
+        if pilihan == "1":
             tambah_wallet()
-        elif pilihan == "b":
+        elif pilihan == "2":
             hapus_wallet()
-        elif pilihan == "s":
+        elif pilihan == "3":
             ganti_wallet_aktif()
-        elif pilihan == "c":
+        elif pilihan == "4":
             ganti_nama_wallet()
-        elif pilihan == "d":
+        elif pilihan == "5":
             tambah_transaksi("income")
-        elif pilihan == "e":
+        elif pilihan == "6":
             tambah_transaksi("outcome")
-        elif pilihan == "u":
+        elif pilihan == "7":
             ubah_transaksi()
-        elif pilihan == "r":
+        elif pilihan == "8":
             hapus_transaksi()
-        elif pilihan == "k":
+        elif pilihan == "9":
             cari_transaksi()
-        elif pilihan == "o":
+        elif pilihan == "10":
             urutkan_transaksi()
-        elif pilihan == "l":
+        elif pilihan == "11":
             menu_laporan()
-        elif pilihan == "f":
+        elif pilihan == "12":
             save_data(silent=False)
-        elif pilihan == "g":
+        elif pilihan == "13":
             load_data()
             cek_dan_buat_wallet_awal()
-        elif pilihan == "h":
+        elif pilihan == "14":
             ekspor_wallet()
-        elif pilihan == "i":
+        elif pilihan == "15":
             impor_wallet()
-        elif pilihan == "q":
+        elif pilihan == "0":
             save_data(silent=False)
             print("\nTerima kasih telah menggunakan Duit.Gue!")
             break
